@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>My todo app </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Today</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="workspace" aria-label="Task manager">
+        <div class="heading-row">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h5>My Tasks</h5>
+          </div>
+          <div class="progress-ring" id="progressRing" aria-label="Task completion">
+            <span id="progressText">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon total-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 6h11M8 12h11M8 18h11M5 6h.01M5 12h.01M5 18h.01"></path></svg>
+            </span>
+            <div><strong id="totalCount">0</strong><span>Total tasks</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon active-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+            </span>
+            <div><strong id="activeCount">0</strong><span>Active</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon done-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+            </span>
+            <div><strong id="doneCount">0</strong><span>Completed</span></div>
+          </article>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <label class="sr-only" for="taskInput">Add a new task</label>
+          <svg class="plus-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <input id="taskInput" type="text" maxlength="120" placeholder="Add a new task..." autocomplete="off" />
+          <button type="submit">Add task</button>
+        </form>
+
+        <nav class="filters" aria-label="Task filters">
+          <button class="filter active" type="button" data-filter="all">All <span id="allBadge">0</span></button>
+          <button class="filter" type="button" data-filter="active">Active <span id="activeBadge">0</span></button>
+          <button class="filter" type="button" data-filter="completed">Completed <span id="completedBadge">0</span></button>
+          <button class="clear-button" id="clearCompleted" type="button">Clear completed</button>
+        </nav>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
